@@ -1,3 +1,7 @@
+### airdcpp-pumba-search-sites 1.1.1 (2027-01-01)
+
+- The list of search items can be left empty; "Pumbarr" is then shown directly in the context menu, without a submenu
+
 ### airdcpp-pumba-search-sites 1.1.0 (2027-01-01)
 
 This fork has its own version numbers, the entries below are from the original extension.

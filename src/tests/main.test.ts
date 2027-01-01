@@ -79,6 +79,18 @@ describe('Extension', () => {
     expect(getMenuTitles()).toEqual(allMenus(['Stored site']));
   });
 
+  // The Web UI shows the only item of an extension directly in the menu, without a submenu
+  test.each([[[]], [null]])('Pumbarr is the only item when there are no search items (%j)', async (searchItems) => {
+    const { update } = await start();
+
+    await update({ pumbarr_url: 'http://pumbarr.test', search_items: searchItems });
+    expect(getMenuTitles()).toEqual(allMenus(['Pumbarr']));
+  });
+
+  test('the list of search items can be saved empty', () => {
+    expect(SettingDefinitions.find(({ key }) => key === 'search_items')).toMatchObject({ optional: true });
+  });
+
   test('an invalid address shows no item and warns once', async () => {
     const { update, warn } = await start();
 

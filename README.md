@@ -6,6 +6,8 @@ AirDC++ extension that allows adding context menu items for search results, file
 
 Set **Pumbarr address** in the extension settings (e.g. `http://192.168.1.10:8787`). A **Pumbarr** item will appear first in the context menus, before the search items; leave the setting empty to hide it. The address must start with `http://` or `https://` and be reachable from the browser that opens it. There is no need to restart the extension.
 
+To save a click, remove all the **Search items**: when Pumbarr is the only item, the Web UI shows it directly in the context menu instead of inside the **Search sites** submenu.
+
 The item opens `<address>/search?name=<name>`. The name is sent as it is, because Pumbarr does all the cleaning:
 
 | Selected item | Name |
