@@ -106,6 +106,22 @@ export const isJunkName = (name: string): boolean => {
   return name.search(subDirReg) !== -1;
 };
 
+// A season folder that doesn't carry the title, possibly followed by bracketed tags: "Season 1", "S01", "Temporada 2 [1080p]"
+const seasonDirReg = /^(season|temporada|s)[\s._-]*[0-9]{1,4}(\s*[\[(].*)?$/i;
+
+// Untouched name of an item, with "/" as the separator: "<parent>/<file>" for files, "<directory>" for directories.
+// One more level is included when the topmost directory has no meaningful title (season or junk folder).
+export const getRawName = (path: string, isDirectory: boolean, separator: string): string => {
+  const segments = path.split(separator).filter((segment, i) => segment && !(i === 0 && /^[a-z]:$/i.test(segment)));
+
+  let start = Math.max(segments.length - (isDirectory ? 1 : 2), 0);
+  if (start > 0 && (isJunkName(segments[start]) || seasonDirReg.test(segments[start]))) {
+    start--;
+  }
+
+  return segments.slice(start).join('/');
+};
+
 // Parse the last meaningful name from a directory path
 export const getDirectoryPathName = (directoryPath: string, separator: string) => {
   if (directoryPath.length < 3) {

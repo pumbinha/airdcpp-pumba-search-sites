@@ -15,7 +15,7 @@ import { Context, ItemInfoGetter, SessionInfo } from './types';
 import { API } from './api';
 
 import { 
-  getMenuItems,
+  getMenuItems, getPumbarrMenuItems, parsePumbarrUrl,
   FilelistItemGetter, QueueBundleItemGetter, SearchItemGetter,
   HubMessageHighlightItemGetter, PrivateChatMessageHighlightItemGetter,
 } from './search-items';
@@ -27,6 +27,8 @@ const addMenuItems = async (context: Context, socket: APISocket, settings: any, 
     name: 'Search sites'
   };
 
+  const pumbarrUrl = parsePumbarrUrl(settings.getValue('pumbarr_url'), context.logger);
+
   let removeListeners: (() => void)[] = [];
 
   const addHook = async <IdT, EntityIdT extends EntityId | undefined>(
@@ -37,7 +39,10 @@ const addMenuItems = async (context: Context, socket: APISocket, settings: any, 
     if (settings.getValue(settingId)) {
       const removeCallback = await addContextMenuItems(
         socket, 
-        getMenuItems(context, itemInfoGetter), 
+        [
+          ...getPumbarrMenuItems(context, itemInfoGetter, pumbarrUrl),
+          ...getMenuItems(context, itemInfoGetter),
+        ],
         hookId, 
         {
           ...subscriberInfo,
