@@ -30,8 +30,9 @@ export const SettingDefinitions = [
   }, {
     key: 'search_items',
     title: 'Search items',
-    // optional: true,
+    optional: true,
     type: 'list',
+    help: 'Can be left empty. When the Pumbarr address is set and there are no search items, "Pumbarr" is shown directly in the context menu, without a submenu.',
     item_type: 'struct',
     definitions: [
       {

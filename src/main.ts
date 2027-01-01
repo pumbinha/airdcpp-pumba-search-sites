@@ -86,7 +86,7 @@ const Extension = function (socket: APISocket, extension: ExtensionEntryData) {
       api: API(socket),
       logger: socket.logger,
       sessionInfo,
-      getSearchItems: () => settings.getValue('search_items'),
+      getSearchItems: () => settings.getValue('search_items') || [],
     };
 
     removeListeners = await addMenuItems(context, socket, settings, extension);
