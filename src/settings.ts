@@ -21,6 +21,13 @@ export const SettingDefinitions = [
     default_value: true,
     type: 'boolean'
   }, {
+    key: 'pumbarr_url',
+    title: 'Pumbarr address',
+    default_value: '',
+    type: 'string',
+    optional: true,
+    help: 'Address of your Pumbarr, e.g. http://192.168.1.10:8787. When set, the menus start with a "Pumbarr" item that opens the selected film or series there. Leave empty to hide it.',
+  }, {
     key: 'search_items',
     title: 'Search items',
     // optional: true,

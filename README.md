@@ -2,6 +2,24 @@
 
 AirDC++ extension that allows adding context menu items for search results, filelist items, queued bundles and chat message highlights that will search the selected items from selected web sites (e.g. Google, IMDB).
 
+## Using with Pumbarr
+
+Set **Pumbarr address** in the extension settings (e.g. `http://192.168.1.10:8787`). A **Pumbarr** item will appear first in the context menus, before the search items; leave the setting empty to hide it. The address must start with `http://` or `https://` and be reachable from the browser that opens it. There is no need to restart the extension.
+
+The item opens `<address>/search?name=<name>`. The name is sent as it is, because Pumbarr does all the cleaning:
+
+| Selected item | Name |
+| :--- | :--- |
+| File | `Some Movie (2020) [1080p]/Some Movie.mkv` |
+| File in a season, sample or similar folder | `Some Show (2020)/Season 1/Ep 01.mkv` |
+| Directory | `Some Movie (2020) [1080p]` |
+| Season, sample or similar directory | `Some Show (2020)/Season 1` |
+| Message highlight | The highlighted text, or the name of the magnet link |
+
+## Search item URLs
+
+The search string is put at the end of the URL, unless the URL contains the `{{searchString}}` variable: `https://example.com/find/{{searchString}}/all`.
+
 ## What's new in each version
 
 [Changelog](https://github.com/maksis/airdcpp-search-sites/blob/master/CHANGELOG.md)

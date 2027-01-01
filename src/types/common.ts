@@ -1,9 +1,9 @@
 import { Context } from './context';
-import { SearchSource } from './search-item';
+import { NameSource } from './search-item';
 
 export type ItemInfoGetter<IdT, EntityIdT> = (
   context: Context,
   selectedIds: IdT[],
   entityId: EntityIdT,
-  source: SearchSource,
+  source: NameSource,
 ) => Promise<string[]>;

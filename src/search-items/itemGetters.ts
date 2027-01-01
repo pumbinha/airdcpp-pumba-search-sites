@@ -1,6 +1,6 @@
 import { parseMagnetLink } from './magnet';
-import { FileItemType, ItemInfoGetter, MessageHighlight, MessageHighlightType, SearchSource } from '../types';
-import { ADC_PATH_SEPARATOR, getDirectoryPathName, getFilePath, getFileName, getLastDirectory, isJunkName } from './utils';
+import { FileItemType, ItemInfoGetter, MessageHighlight, MessageHighlightType, NameSource } from '../types';
+import { ADC_PATH_SEPARATOR, getDirectoryPathName, getFilePath, getFileName, getLastDirectory, getRawName, isJunkName } from './utils';
 
 
 const parseHighlightText = (highlight: MessageHighlight) => {
@@ -36,7 +36,11 @@ const parseAutoFileName = (path: string, separator: string) => {
 };
 
 // Parse the search term from an item path according to the configured source
-const parseItemName = (path: string, type: FileItemType, source: SearchSource, separator = ADC_PATH_SEPARATOR) => {
+const parseItemName = (path: string, type: FileItemType, source: NameSource, separator = ADC_PATH_SEPARATOR) => {
+  if (source === 'raw') {
+    return getRawName(path, type.id === 'directory', separator);
+  }
+
   // Directories never carry a file name to use
   if (type.id === 'directory') {
     return getDirectoryPathName(path, separator);
