@@ -78,6 +78,7 @@ describe('Pumbarr name', () => {
     ['/movies/Some Movie [2020].mkv', 'movies/Some Movie [2020].mkv'],
     ['/movies/Some.Movie.2020.1080p-GRP/grp-movie.mkv', 'Some.Movie.2020.1080p-GRP/grp-movie.mkv'],
     ['/tv/Show (2020)/Season 1/Ep 01.mkv', 'Show (2020)/Season 1/Ep 01.mkv'],
+    ['/tv/Show (2020)/Season 1/Subs/Ep 01.srt', 'Show (2020)/Season 1/Subs/Ep 01.srt'],
     ['/tv/Show (2020)/Temporada 2/Ep 01.mkv', 'Show (2020)/Temporada 2/Ep 01.mkv'],
     ['/tv/Show (2020)/Temporada 2 [1080p]/Ep 01.mkv', 'Show (2020)/Temporada 2 [1080p]/Ep 01.mkv'],
     ['/tv/Show (2020)/S01/Ep 01.mkv', 'Show (2020)/S01/Ep 01.mkv'],

@@ -110,12 +110,12 @@ export const isJunkName = (name: string): boolean => {
 const seasonDirReg = /^(season|temporada|s)[\s._-]*[0-9]{1,4}(\s*[\[(].*)?$/i;
 
 // Untouched name of an item, with "/" as the separator: "<parent>/<file>" for files, "<directory>" for directories.
-// One more level is included when the topmost directory has no meaningful title (season or junk folder).
+// More levels are included while the topmost directory has no meaningful title (season or junk folder).
 export const getRawName = (path: string, isDirectory: boolean, separator: string): string => {
   const segments = path.split(separator).filter((segment, i) => segment && !(i === 0 && /^[a-z]:$/i.test(segment)));
 
   let start = Math.max(segments.length - (isDirectory ? 1 : 2), 0);
-  if (start > 0 && (isJunkName(segments[start]) || seasonDirReg.test(segments[start]))) {
+  while (start > 0 && (isJunkName(segments[start]) || seasonDirReg.test(segments[start]))) {
     start--;
   }
 
