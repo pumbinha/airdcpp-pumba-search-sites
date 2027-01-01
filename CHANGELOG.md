@@ -1,3 +1,10 @@
+### airdcpp-pumba-search-sites 1.1.0 (2027-01-01)
+
+This fork has its own version numbers, the entries below are from the original extension.
+
+- Add a "Pumbarr" menu item that opens the selected film or series in Pumbarr (shown when the "Pumbarr address" setting is set)
+- Replace the `{{searchString}}` variable in the URLs of the search items, as promised by the help text
+
 ### Version 1.2.0 (2024-09-18)
 
 - Fix handling of items where year is part of the actual title
